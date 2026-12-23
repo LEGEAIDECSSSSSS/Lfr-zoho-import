@@ -4,6 +4,9 @@ def normalize_nigerian_phone(raw_phone: str) -> str:
     """Return +234XXXXXXXXXX for supported Nigerian phone formats."""
     if raw_phone is None or not str(raw_phone).strip():
         return ""
+    if not re.fullmatch(r"[+\d\s()\-]+", str(raw_phone)):
+        raise ValueError(f"Invalid characters in phone number: {raw_phone}")
+
     digits = re.sub(r"\D", "", str(raw_phone))
     if digits.startswith("00"):
         digits = digits[2:]

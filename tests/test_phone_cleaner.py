@@ -17,3 +17,15 @@ def test_empty_phone():
 def test_invalid_phone():
     with pytest.raises(ValueError):
         normalize_nigerian_phone("12345")
+
+def test_none_phone():
+    assert normalize_nigerian_phone(None) == ""
+
+def test_phone_containing_letters():
+    with pytest.raises(ValueError):
+        normalize_nigerian_phone("abc08012345678")
+
+def test_wrong_country_code():
+    with pytest.raises(ValueError):
+        normalize_nigerian_phone("2548012345678")
+
