@@ -1,7 +1,23 @@
+
+# Environment variables and secrets
 .env
+.env.*
+
+# Allow the example configuration
+!.env.example
+
+# Python virtual environments
 .venv/
+venv/
+
+# Python generated files
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# IDE files
 .idea/
-.vscode/
+
+# Test and coverage files
+.coverage
+htmlcov/
